@@ -1,0 +1,6 @@
+generate initial terrain and then generate the next piece of terrainand delete the last piece of terrain in every loop with a time.sleep(speed)
+have the cat not move but be able to jump by printing it in the same position but with a space below so always print the game as print(\ncat + game_stuff)
+but when the cat jumps change to print(cat\ngame_stuff)
+if at any point any piece that is part of an obstacle is deleted and the cat didnt move out of the way you lose
+track by having a success variable that is true if the cat spends at least all the indexes that each part of the obstacle is in the air
+otherwise set it to false and the cat dies

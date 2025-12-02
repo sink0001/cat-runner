@@ -1,29 +1,31 @@
-from sprites import cat_sprite, small_rock, medium_rock, big_rock
-import random
-
-running = True
-while running:
-    running = False
+from sprites import cat_sprite
+import Terrain
+import pynput
+import os
 
 
+def on_press(key):
+    match key:
+        case pynput.keyboard.Key.enter: # press enter to stop the game
+            os._exit(0)
+
+        case pynput.keyboard.Key.space:
+            pass
+
+def on_release(key):
+    pass
+
+while True:
+    current_terrain = Terrain.generate_first_terrain(150)
+    print(cat_sprite+current_terrain)
+    with pynput.keyboard.Listener(
+        on_press=on_press,
+        on_release=on_release
+    ) as listener:
+        listener.join()
 
 
-def generate_terrain(space: int):
-    terrain = ""
+    # spaces = 0
+    # print(" "*spaces + cat_sprite)
+    # spaces += 1
 
-    counter = 0
-    spaces_elapsed_since_last_obstacle = 0
-    while counter <= space:
-        # after a certain amoutn of nothing you put an obstacle
-        multiple_to_target = random.randint(15, 25)
-        if spaces_elapsed_since_last_obstacle % multiple_to_target == 0 and spaces_elapsed_since_last_obstacle != 0:
-            obstacle = random.choice([small_rock, medium_rock, big_rock])
-            spaces_elapsed_since_last_obstacle = 0
-            terrain += obstacle
-        else:
-            terrain += "_"
-            spaces_elapsed_since_last_obstacle += 1
-
-        counter += 1
-
-    return terrain
