@@ -1,7 +1,8 @@
 from sprites import cat_sprite
-import Terrain
+import terrain
 import pynput
 import os
+import time
 
 
 def on_press(key):
@@ -15,17 +16,18 @@ def on_press(key):
 def on_release(key):
     pass
 
-while True:
-    current_terrain = Terrain.generate_first_terrain(150)
-    print(cat_sprite+current_terrain)
-    with pynput.keyboard.Listener(
+listener = pynput.keyboard.Listener(
         on_press=on_press,
-        on_release=on_release
-    ) as listener:
-        listener.join()
+        on_release=on_release)
+listener.start()
 
 
-    # spaces = 0
-    # print(" "*spaces + cat_sprite)
-    # spaces += 1
+first_terrain = terrain.generate_first_terrain(150)
+current_terrain = first_terrain
+speed = 0.05 # speed is the time in seconds you sleep between every 'step'
 
+while True:
+    print(cat_sprite+current_terrain, end="\r", flush=True)
+    current_terrain = current_terrain[1:len(current_terrain)] + terrain.generate_next_terrain_piece(current_terrain)
+
+    time.sleep(speed)
