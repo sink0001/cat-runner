@@ -7,7 +7,7 @@ def generate_first_terrain(space: int) -> str:
 
     counter = 0
     spaces_elapsed_since_last_obstacle = 0
-    while counter <= space:
+    while counter < space:
         # after a certain amoutn of nothing you put an obstacle
         multiple_to_target = random.randint(15, 25)
         if spaces_elapsed_since_last_obstacle % multiple_to_target == 0 and spaces_elapsed_since_last_obstacle != 0:
