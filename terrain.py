@@ -31,3 +31,4 @@ def generate_next_terrain_piece(current_terrain: str) -> str:
             next_piece = random.choice([small_rock, medium_rock, big_rock])
             return next_piece
     return "_"
+
