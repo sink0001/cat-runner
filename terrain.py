@@ -32,3 +32,6 @@ def generate_next_terrain_piece(current_terrain: str) -> str:
             return next_piece
     return "_"
 
+
+def get_terrain_under_cat(current_terrain: str) -> str:
+    return current_terrain[:len(cat_sprite)]

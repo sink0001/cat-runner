@@ -28,23 +28,25 @@ listener = pynput.keyboard.Listener(
 first_terrain = terrain.generate_first_terrain(150)
 current_terrain = first_terrain
 speed = 0.05 # speed is the time in seconds you sleep between every 'step'
-air_time = 8 # this means the cat stays in the air after jumping for air_time * speed amount of time
+air_time = 13 # this means the cat stays in the air after jumping for air_time * speed amount of time
 counter = 0
 in_air = False
 jump_on_cooldown = False
 listener.start()
 
 while True:
-    print("", end="\033[F\033[K", flush=True)
+    print(chr(27) + "[H" + chr(27) + "[2J", end="") # chr(27) + [H says i give instruction with chr(27) move the cursor to the top left with [H and chr(27) + "[2J" gives the instruction to clear the screen
+
     if in_air and not jump_on_cooldown:
         print(cat_sprite)
-        print("_"*len(cat_sprite)+current_terrain, end="\033[F", flush=True)
+        print(terrain.get_terrain_under_cat(current_terrain)+current_terrain[len(cat_sprite):], end="\033[F", flush=True)
+
         if counter % air_time == 0 and counter > 0:
             in_air = False
     else:
         jump_on_cooldown = False
-        print("\n"+cat_sprite+current_terrain, end="\033[F", flush=True) # the control code "\033[F" moves the cursor to the start of one line above the line this was printed in
-        if current_terrain[0] != "_":
+        print("\n"+cat_sprite+current_terrain[len(cat_sprite):], end="\033[F", flush=True)
+        if current_terrain[7] != "_" or current_terrain[0] != "_":
             break
 
     current_terrain = current_terrain[1:len(current_terrain)] + terrain.generate_next_terrain_piece(current_terrain)
